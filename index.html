@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RhiScent - Home</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fdf5f8;
+    color: #3a2c2c;
+  }
+  a {
+    text-decoration: none;
+    color: #d63384;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  header {
+    background-color: #3a2c2c;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+  }
+  .logo {
+    height: 150px;
+    margin-right: 10px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.3rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    color: white;
+    font-weight: 600;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  nav ul li a:hover,
+  nav ul li a.active {
+    background-color: #d63384;
+  }
+
+  .menu-toggle {
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    color: white;
+    display: none;
+    cursor: pointer;
+  }
+
+  nav ul.show {
+    display: block;
+    position: absolute;
+    top: 65px;
+    right: 2rem;
+    background: #3a2c2c;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  nav ul.show li {
+    margin-bottom: 0.8rem;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  #welcome h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #d63384;
+  }
+
+  #welcome p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto 2.5rem;
+    color: #555;
+  }
+
+  .btn {
+    background-color: #d63384;
+    color: white;
+    font-weight: 700;
+    padding: 0.85rem 2.5rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(214, 51, 132, 0.4);
+    transition: background-color 0.3s ease;
+  }
+  .btn:hover {
+    background-color: #b02a72;
+  }
+
+  footer {
+    background-color: #3a2c2c;
+    color: white;
+    padding: 2rem 1rem 2rem 2rem;
+    margin-top: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+  footer p {
+    margin: 0 0 1rem 0;
+  }
+  footer .col {
+    max-width: 320px;
+    margin-bottom: 1.5rem;
+  }
+  footer .col h4 {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    color: #f8b5d1;
+  }
+  footer .icon i {
+    font-size: 1.2rem;
+    margin-right: 12px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  footer .icon i:hover {
+    color: #f8b5d1;
+  }
+  footer .row img {
+    height: 50px;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    nav ul {
+      display: none;
+      flex-direction: column;
+      width: 180px;
+    }
+    .menu-toggle {
+      display: block;
+    }
+    footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    footer .col {
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="perfume-logo.png" alt="RhiScent Logo" class="logo"> RhiScent
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="collection.html">Our Collection</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Fragrance Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Perfumer Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="welcome">
+    <h2>Indulge Your Senses at RhiScent</h2>
+    <p>Discover the art of fine fragrance with RhiScent. From timeless classics to bold new scents, our curated perfume collection celebrates elegance, personality, and allure. Let your scent tell your story—browse, sample, and shop the finest in aromatic luxury.</p>
+    <a href="collection.html" class="btn" aria-label="Explore our Collection">Explore Collection</a>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    <h4>Visit Us</h4>
+    <p>605 Purok 6 Sto. Rosario ,<br>Magalang Pampanga<br>Email: cunanancyan26@gmail.com <br>Phone: 09917045477</p>
+  </div>
+
+  <div class="col">
+    <h4>Follow Us</h4>
+    <div class="icon">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </div>
+
+  <div class="col">
+    <h4>Opening Hours</h4>
+    <p>Mon - Fri: 10am - 8pm<br>Sat - Sun: 11am - 6pm</p>
+  </div>
+</footer>
+
+<script>
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>

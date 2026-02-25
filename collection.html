@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our Collection - RhiScent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fdf5f8;
+      color: #3a2c2c;
+    }
+
+    a {
+      text-decoration: none;
+      color: #d63384;
+    }
+
+    header {
+      background-color: #3a2c2c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .logo {
+      height: 150px;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #d63384;
+    }
+
+    .menu-toggle {
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      display: none;
+      cursor: pointer;
+    }
+
+    nav ul.show {
+      display: block;
+      position: absolute;
+      top: 65px;
+      right: 2rem;
+      background: #3a2c2c;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    nav ul.show li {
+      margin-bottom: 0.8rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #d63384;
+      margin-bottom: 2rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 1rem 0 0.5rem;
+      color: #3a2c2c;
+    }
+
+    .card p {
+      padding: 0 1rem;
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #d63384;
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #b0256b;
+    }
+
+    footer {
+      background-color: #3a2c2c;
+      color: white;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+
+    footer .col {
+      max-width: 320px;
+      margin-bottom: 1.5rem;
+    }
+
+    footer .col h4 {
+      color: #f8b5d1;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    footer .icon i {
+      font-size: 1.2rem;
+      margin-right: 12px;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    footer .icon i:hover {
+      color: #f8b5d1;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 2rem;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      footer .col {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="perfume-logo.png" alt="RhiScent Logo" class="logo" />
+    RhiScent
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="collection.html" class="active">Our Collection</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Fragrance Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Perfumer Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Our Signature Scents</h2>
+  <div class="product-grid">
+    <div class="card">
+      <img src="1.jpg" alt="paradoxe intense prada eau de parfum feminino">
+      <h3>paradoxe intense prada eau de parfum feminino</h3>
+      <p>A light, romantic blend of rose, jasmine, and lily — perfect for day wear.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="2.jpg" alt="yvea saint laurent libre eau de parfum">
+      <h3>yvea saint laurent libre eau de parfum</h3>
+      <p>Fresh and breezy with notes of sea salt, citrus, and driftwood.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="3.jpg" alt="chanel coco mademoiselle eau de parfum intense">
+      <h3>chanel coco mademoiselle eau de parfum intense</h3>
+      <p>A deep, sultry fusion of amber, vanilla, and a hint of smoky oud.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="4.jpg" alt="miss dior blooming bouquet eau de toilette">
+      <h3>miss dior blooming bouquet eau de toilette</h3>
+      <p>Invigorating lemon, grapefruit, and bergamot for a zesty kick-start.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="5.jpg" alt="victoria’s secret bomshell seduction eau de parfum">
+      <h3>victoria’s secret bomshell seduction eau de parfum</h3>
+      <p>A mysterious evening scent with musk, patchouli, and black currant.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="16.jpg" alt="narciso rodriguez for her eau de parfum">
+      <h3>narciso rodriguez for her eau de parfum</h3>
+      <p>A mysterious evening scent with musk, patchouli, and black currant.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="13.jpg" alt="dolly eau de parfum: scent beauty">
+      <h3>dolly eau de parfum: scent beauty</h3>
+      <p>A mysterious evening scent with musk, patchouli, and black currant.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="14.jpg" alt="louis vuitton: dancing blossom">
+      <h3>louis vuitton: dancing blossom</h3>
+      <p>A mysterious evening scent with musk, patchouli, and black currant.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="15.jpg" alt="Viva La Juicy Sucré">
+      <h3>Viva La Juicy Sucré</h3>
+      <p>It smells very sweet, creamy, and gourmand — like fruity cupcakes with whipped cream and vanilla.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="16.jpg" alt="Libre Intense Eau de Parfum">
+      <h3>Libre Intense Eau de Parfum</h3>
+      <p>It’s the intense, richer version of Libre — warm, amber, slightly sweet and floral with a bold character.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="9.jpg" alt="R.E.M. Eau de Parfum">
+      <h3>R.E.M. Eau de Parfum</h3>
+      <p>It smells creamy, cozy, slightly powdery, and sweet — softer and more relaxing compared to her sweeter scents like Cloud.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="17.jpg" alt="Black Opium Eau de Parfum">
+      <h3>Black Opium Eau de Parfum</h3>
+      <p>Overall vibe: sweet, creamy vanilla + coffee, slightly floral, great for night time or cooler weather.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="18.jpg" alt="Delina Eau de Parfum">
+      <h3>Delina Eau de Parfum</h3>
+      <p>Overall vibe: fresh sweet rose + juicy lychee, slightly creamy and musky. Very classy and attention-grabbing.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="6.jpg" alt="Valentino Donna Born in Roma Eau de Parfum">
+      <h3>Valentino Donna Born in Roma Eau de Parfum</h3>
+      <p>Overall vibe: sweet vanilla + jasmine, slightly fruity, smooth, and youthful. It’s less dark than Black Opium and less sharp/rosy than Delina — very wearable.</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+     <div class="card">
+      <img src="10.jpg" alt="Miss Dior Blooming Bouquet">
+      <h3>Miss Dior Blooming Bouquet</h3>
+      <p>It opens with a light citrus sparkle, then blooms into delicate peony and rose. The white musk base gives it a clean, airy finish. It’s feminine, elegant, and perfect for daytime wear — especially for spring and summer.  </p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="modalProductName">Product Name</h3>
+    <p><strong>Price:</strong> <span id="modalProductPrice">$00.00</span></p>
+    <button class="btn" id="addToCartBtn">Add to Cart</button>
+    <button class="btn" id="placeOrderBtn">Place Order</button>
+  </div>
+</div>
+
+<footer>
+  <div class="col">
+    <h4>Visit Us</h4>
+    <p>605 Purok 6 Sto. Rosario<br>Magalang Pampanga<br>Email: cunanancyan26@gmail.com<br>Phone: 09917045477</p>
+  </div>
+
+  <div class="col">
+    <h4>Follow Us</h4>
+    <div class="icon">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </div>
+
+  <div class="col">
+    <h4>Opening Hours</h4>
+    <p>Mon - Fri: 10am - 8pm<br>Sat - Sun: 11am - 6pm</p>
+  </div>
+</footer>
+
+<script>
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+
+  // Modal logic
+  const modal = document.getElementById("orderModal");
+  const modalName = document.getElementById("modalProductName");
+  const modalPrice = document.getElementById("modalProductPrice");
+  const closeBtn = document.querySelector(".close");
+
+const productDetails = {
+  "paradoxe intense prada eau de parfum feminino": "₱11,079.00",
+  "yvea saint laurent libre eau de parfum": "₱11,000.00",
+  "chanel coco mademoiselle eau de parfum intense": "₱11,559.00",
+  "miss dior blooming bouquet eau de toilette": "₱10,250.00",
+  "victoria’s secret bomshell seduction eau de parfum": "₱6,560.00",
+  "narciso rodriguez for her eau de parfum": "₱7,050.00",
+  "louis vuitton: dancing blossom": "₱18,500  ",
+  "dolly eau de parfum: scent beauty": "₱3,281.90",
+  "Libre Intense Eau de Parfum": "₱12,000",
+  "R.E.M. Eau de Parfum": "₱6,500",
+  "Black Opium Eau de Parfum": "₱11,000",
+  "Delina Eau de Parfum": "₱19,000",
+  "Valentino Donna Born in Roma Eau de Parfum": "₱10,500",
+  "Miss Dior Blooming Bouquet": "16,800",
+  "Viva La Juicy Sucré": "₱6,500"
+};
+
+  document.querySelectorAll('.card').forEach(card => {
+    const btn = card.querySelector('.btn');
+    const name = card.querySelector('h3').innerText;
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      modalName.innerText = name;
+      modalPrice.innerText = productDetails[name] || "$00.00";
+      modal.style.display = "block";
+    });
+  });
+
+  closeBtn.onclick = () => modal.style.display = "none";
+
+  window.onclick = (event) => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+
+  document.getElementById("addToCartBtn").onclick = () => {
+    alert("Item added to cart!");
+  };
+
+  document.getElementById("placeOrderBtn").onclick = () => {
+    alert("Order placed successfully!");
+    modal.style.display = "none";
+  };
+</script>
+
+</body>
+</html>

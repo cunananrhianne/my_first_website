@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfumer Profile - RhiScent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff9fb;
+      color: #3a2c2c;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #3a2c2c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .logo {
+      height: 150px;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #d63384;
+    }
+
+    .menu-toggle {
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      display: none;
+      cursor: pointer;
+    }
+
+    nav ul.show {
+      display: block;
+      position: absolute;
+      top: 65px;
+      right: 2rem;
+      background: #3a2c2c;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    nav ul.show li {
+      margin-bottom: 0.8rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .profile-photo {
+      flex: 1 1 280px;
+      max-width: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+    }
+
+    .profile-photo img {
+      width: 100%;
+      display: block;
+      border-radius: 15px;
+      object-fit: cover;
+      height: 100%;
+    }
+
+    .profile-info {
+      flex: 2 1 500px;
+      color: #3a2c2c;
+    }
+
+    .profile-info h2 {
+      font-size: 2.8rem;
+      margin-top: 0;
+      color: #d63384;
+    }
+
+    .profile-info h3 {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      color: #6f4a63;
+    }
+
+    .profile-info p {
+      margin-top: 1.3rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .social-links {
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      color: #d63384;
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #a62662;
+    }
+
+    footer {
+      background-color: #3a2c2c;
+      color: white;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    footer .col {
+      max-width: 320px;
+      margin-bottom: 1.5rem;
+    }
+
+    footer .col h4 {
+      color: #f8b5d1;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    footer .icon i {
+      font-size: 1.2rem;
+      margin-right: 12px;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    footer .icon i:hover {
+      color: #f8b5d1;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      main {
+        flex-direction: column;
+        max-width: 90%;
+        margin: 2rem auto;
+      }
+
+      .profile-photo, .profile-info {
+        max-width: 100%;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      footer .col {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="perfume-logo.png" alt="RhiScent logo" class="logo" />
+    RhiScent
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="collection.html">Our Collection</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Fragrance Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html" class="active">Perfumer Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="profile-photo">
+    <img src="perfumer.jpg" alt="Profile Photo of Missy Leighton Jael , Master Perfumer" />
+  </div>
+  <div class="profile-info">
+    <h2>Cunanan, Rhianne Manlongat</h2>
+    <h3>Master Perfumer & Founder</h3>
+    <p>Cunanan, Rhianne Manlongat  is the creative heart behind RhiScent. With over 15 years of experience crafting unique, elegant fragrances, Jane combines art and science to create scents that tell a story. Her passion for botanicals and rare essences guides the collection's sophisticated aromas.</p>
+    <p>Cunanan, Rhianne Manlongat  studied at the prestigious Grasse Perfume Institute in France and has worked with several renowned fragrance houses worldwide before founding Essence Haven in 2015.</p>
+    <p>Her approach blends traditional techniques with modern innovation, delivering timeless perfumes that evoke emotion and memory.</p>
+
+    <div class="social-links" aria-label="Social media links">
+      <a href="https://www.instagram.com/cyy_yqnn?igsh=NDI2cDQybGo0eno5" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/share/188Jp5jGfM/?mibextid=wwXIfr" target="_blank" aria-label="facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    <h4>Visit Us</h4>
+    <p>605 Purok 6 Sto. Rosario <br>Magalang Pampanga<br>Email: cunanancyan26@gmail.com <br>Phone: 09917045477</p>
+  </div>
+
+  <div class="col">
+    <h4>Follow Us</h4>
+    <div class="icon">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+    </div>
+  </div>
+
+  <div class="col">
+    <h4>Opening Hours</h4>
+    <p>Mon - Fri: 10am - 8pm<br>Sat - Sun: 11am - 6pm</p>
+  </div>
+</footer>
+
+<script>
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>

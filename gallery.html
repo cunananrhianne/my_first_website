@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery - RhiScent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff4f8;
+      color: #3a2c2c;
+    }
+
+    a {
+      text-decoration: none;
+      color: #d63384;
+    }
+
+    header {
+      background-color: #3a2c2c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .logo {
+      height: 150px;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #d63384;
+    }
+
+    .menu-toggle {
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      display: none;
+      cursor: pointer;
+    }
+
+    nav ul.show {
+      display: block;
+      position: absolute;
+      top: 65px;
+      right: 2rem;
+      background: #3a2c2c;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    nav ul.show li {
+      margin-bottom: 0.8rem;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: #d63384;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 1px solid #eee;
+    }
+
+    .gallery-item h4 {
+      margin: 1rem;
+      font-size: 1.2rem;
+      color: #3a2c2c;
+    }
+
+    footer {
+      background-color: #3a2c2c;
+      color: white;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    footer .col {
+      max-width: 320px;
+      margin-bottom: 1.5rem;
+    }
+
+    footer .col h4 {
+      color: #f8b5d1;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    footer .icon i {
+      font-size: 1.2rem;
+      margin-right: 12px;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    footer .icon i:hover {
+      color: #f8b5d1;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      footer .col {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="perfume-logo.png" alt="RhiScent Logo" class="logo" />
+    RhiScent
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="collection.html">Our Collection</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Fragrance Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Perfumer Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Our Fragrance Gallery</h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="6.jpg" alt="valentino born in roma donna eau de parfum" />
+      <h4>valentino born in roma donna eau de parfum</h4>
+    </div>
+    <div class="gallery-item">
+      <img src="7.jpg" alt="eilish by billie eilish eau de parfum" />
+      <h4>eilish by billie eilish eau de parfum</h4>
+    </div>
+    <div class="gallery-item">
+      <img src="8.jpg" alt="ariana grande Thank you next eau de parfum" />
+      <h4>ariana grande Thank you next eau de parfum</h4>
+    </div>
+    <div class="gallery-item">
+      <img src="9.jpg" alt="ariana grande r.e.m eau de parfum" />
+      <h4>ariana grande r.e.m eau de parfum</h4>
+    </div>
+    <div class="gallery-item">
+      <img src="10.jpg" alt=" forever in love eau de parfum" />
+      <h4>forever in love eau de parfum</h4>
+    </div>
+    <div class="gallery-item">
+      <img src="11.jpg" alt="bebe sheer eau de parfum" />
+      <h4>bebe sheer eau de parfum</h4>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    <h4>Visit Us</h4>
+    <p>605 Purok 6 Sto. Rosario <br>Magalang Pampanga<br>Email: cunanancyan26@gmail.com <br>Phone: 09917045477</p>
+  </div>
+
+  <div class="col">
+    <h4>Follow Us</h4>
+    <div class="icon">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </div>
+
+  <div class="col">
+    <h4>Opening Hours</h4>
+    <p>Mon - Fri: 10am - 8pm<br>Sat - Sun: 11am - 6pm</p>
+  </div>
+</footer>
+
+<script>
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
